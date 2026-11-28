@@ -1,5 +1,5 @@
 +++
-title = "PINBALL SUMMARY AC⚡DCピンボール (Stern) (テスト投稿版)"
+title = "PINBALL SUMMARY AC⚡DCピンボール (テスト投稿版)"
 author = ["Takayoshi Tarui"]
 draft = false
 template = "rulebook.html"
