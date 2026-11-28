@@ -5,7 +5,7 @@ draft = false
 template = "rulebook.html"
 +++
 
-## AC/DCピンボールのご紹介 {#ac-dcピンボールのご紹介}
+## AC⚡DCピンボールのご紹介 {#ac-dcピンボールのご紹介}
 
 
 ### Farsight社PINBALL ARCADE (iOS版あり) {#farsight社pinball-arcade--ios版あり}
