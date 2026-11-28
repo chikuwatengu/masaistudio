@@ -5,9 +5,6 @@ draft = false
 template = "rulebook.html"
 +++
 
-## PINBALL_サマリー_AC/DCピンボール(Stern) <span class="tag"><span class="_____">ピンボール</span></span> {#pinball-サマリー-ac-dcピンボール--stern}
-
-
 ## AC/DCピンボールのご紹介 {#ac-dcピンボールのご紹介}
 
 
