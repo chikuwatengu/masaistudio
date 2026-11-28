@@ -1,7 +1,5 @@
 +++
-[taxonomies]
-  tags = ["ピンボール"]
-title = "PINBALL_サマリー_AC/DCピンボール(Stern) PINBALL_サマリー_AC/DCピンボール(Stern)_組版・出力設定"
+title = "PINBALL_サマリー_AC/DCピンボール(Stern)"
 author = ["Takayoshi Tarui"]
 draft = false
 template = "rulebook.html"
