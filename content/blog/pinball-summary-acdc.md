@@ -1,5 +1,5 @@
 +++
-title = "PINBALL SUMMARY “AC⚡DC” (W.I.P.)"
+title = "PINBALL SUMMARY “AC⚡DC (Stern)” (W.I.P.)"
 author = ["Takayoshi Tarui"]
 draft = false
 template = "rulebook.html"
