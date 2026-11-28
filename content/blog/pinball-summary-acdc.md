@@ -1,13 +1,11 @@
 +++
-[taxonomies]
-  tags = ["ピンボール"]
 title = "PINBALL_サマリー_AC/DCピンボール(Stern)"
 author = ["Takayoshi Tarui"]
 draft = false
 template = "rulebook.html"
 +++
 
-## PINBALL_サマリー_AC/DCピンボール(Stern) {#pinball-サマリー-ac-dcピンボール--stern}
+## PINBALL_サマリー_AC/DCピンボール(Stern) <span class="tag"><span class="_____">ピンボール</span></span> {#pinball-サマリー-ac-dcピンボール--stern}
 
 
 ## AC/DCピンボール {#ac-dcピンボール}
