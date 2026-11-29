@@ -8,7 +8,15 @@ template = "rulebook.html"
 ## AC⚡DCピンボールのご紹介 {#ac-dcピンボールのご紹介}
 
 
-### Farsight社PINBALL ARCADE (iOS版あり) {#farsight社pinball-arcade--ios版あり}
+### Farsight社PINBALL ARCADE {#farsight社pinball-arcade}
+
+
+#### PC版 {#pc版}
+
+Steam
+
+
+#### iOS版 {#ios版}
 
 
 ### 高音質のAC/DC楽曲 {#高音質のac-dc楽曲}
