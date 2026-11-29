@@ -330,14 +330,17 @@ AC/DCの三代目ヴォーカリスト、ブライアン・ジョンソンを彷
 
 -  War Machine
 
-    Highway to
-    Hell (地獄のハイウェイ)
+<!--list-separator-->
 
-    Rock 'n' Roll
-    Train
+-  Highway to Hell (地獄のハイウェイ)
 
-    Whole Lotta
-    Rosie
+<!--list-separator-->
+
+-  Rock 'n' Roll Train
+
+<!--list-separator-->
+
+-  Whole Lotta Rosie
 
 <!--list-separator-->
 
