@@ -1,6 +1,8 @@
 +++
 title = "PINBALL SUMMARY “AC⚡DC (Stern)” (W.I.P.)"
 author = ["Takayoshi Tarui"]
+date = 2026-11-20
+updated = 2026-11-20
 draft = false
 template = "rulebook.html"
 +++

@@ -1,41 +1,84 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ section.title | default(value=config.title) }}</title>
-  <link rel="stylesheet" href="/style.css">
-  <style>
-    body {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-      line-height: 1.7;
-      font-size: 16px;
-      word-wrap: break-word;
-    }
-    h1 { font-size: 1.4rem; margin-bottom: 16px; }
-    h2, h3 { font-size: 1.15rem; margin-top: 24px; margin-bottom: 8px; }
-    ul { padding-left: 1.2em; }
-    li { margin-bottom: 10px; }
-    a { display: inline-block; padding: 4px 0; }
-  </style>
-</head>
-<body>
-  <h1>{{ section.title | default(value=config.title) }}</h1>
+{% extends "base.html" %}
 
-  <!-- Org-roam (_index.md) から出力した本文・ダンジョンへのリンクが入る -->
-  <div>{{ section.content | safe }}</div>
+{% block content %}
+<header style="margin-bottom: 20px;">
+  <h1 style="margin: 0 0 4px; font-size: 1.6rem;">{{ section.title | default(value=config.title) }}</h1>
+  <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">自作ゲーム・Emacs/CLIツール・音楽・研究資料のポータルサイト</p>
+</header>
 
-  <!-- ブログセクション側のタイトルと記事一覧を自動取得 -->
-  {% set blog_section = get_section(path="blog/_index.md") %}
-  {% if blog_section.title %}
-    <h2>{{ blog_section.title }}</h2>
-  {% endif %}
-  <ul>
-    {% for page in blog_section.pages %}
-      <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
-    {% endfor %}
+<section class="hero-box">
+  <div class="hero-visual-placeholder">
+    [ MAIN VISUAL / 迷宮の入り口イメージ配置予定枠 ]
+  </div>
+  <ul class="dungeon-links">
+    <li><a href="/app/?mode=mypage">⛺ 冒険者のマイページ</a></li>
+    <li><a href="/app/">▼ ダンジョンに下りる（Wizardry風UI）</a></li>
   </ul>
-</body>
-</html>
+</section>
+
+{% set categories = [
+  "games/_index.md",
+  "tools/_index.md",
+  "music/_index.md",
+  "guides/_index.md",
+  "blog/_index.md"
+] %}
+
+{% set threshold_ts = now(timestamp=true) - 1209600 %}
+
+<section class="category-grid">
+  {% for cat_path in categories %}
+    {% set sec = get_section(path=cat_path) %}
+    {% set latest_page = sec.pages | first %}
+    {% set is_new = false %}
+
+    {% if sec.extra.news_override_date %}
+      {% set ov_ts = sec.extra.news_override_date | date(format="%s") | int %}
+      {% if ov_ts > threshold_ts %}{% set is_new = true %}{% endif %}
+    {% elif latest_page %}
+      {% set p_date = latest_page.updated | default(value=latest_page.date) %}
+      {% if p_date %}
+        {% set p_ts = p_date | date(format="%s") | int %}
+        {% if p_ts > threshold_ts %}{% set is_new = true %}{% endif %}
+      {% endif %}
+    {% endif %}
+
+    <div class="category-card">
+      <div class="category-header">
+        <h2><a href="{{ sec.permalink }}">{{ sec.title }}</a></h2>
+        {% if is_new %}<span class="badge-new">NEW!</span>{% endif %}
+      </div>
+      {% if sec.extra.description %}
+        <p class="category-desc">{{ sec.extra.description }}</p>
+      {% endif %}
+
+      {% if sec.extra.news_override_text %}
+        <ul class="category-news">
+          <li>
+            {% if sec.extra.news_override_date %}<span class="news-date">{{ sec.extra.news_override_date }}</span>{% endif %}
+            {{ sec.extra.news_override_text }}
+          </li>
+        </ul>
+      {% elif sec.pages | length > 0 %}
+        <ul class="category-news">
+          {% for p in sec.pages %}
+            {% if loop.index <= 2 %}
+              {% set d = p.updated | default(value=p.date) %}
+              <li>
+                {% if d %}<span class="news-date">{{ d }}</span>{% endif %}
+                <a href="{{ p.permalink }}">{{ p.title }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="category-news" style="color: var(--muted);">（コンテンツ準備中）</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</section>
+
+<footer style="margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted);">
+  <a href="https://github.com" target="_blank" rel="noopener">GitHub (@chikuwatengu)</a>
+</footer>
+{% endblock content %}

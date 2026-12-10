@@ -1,153 +1,50 @@
 {% extends "base.html" %}
-
 {% block title %}{{ page.title }}{% endblock title %}
-
 {% block extra_css %}
-/* ページ全体を「昭和の学術書・公式ルールブック」風に */
 body {
-background-color: #faf8f5; /* 少し焼けた古い紙のような生成り色 */
+background-color: #faf8f5;
 font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
 }
-
-/* 「トップへ戻る」を資料のヘッダー風に */
 .back-link {
-display: inline-block;
-font-size: 0.85em;
-color: #555;
-text-decoration: none;
-border: 1px solid #999;
-padding: 2px 8px;
-margin-bottom: 2em;
+display: inline-block; font-size: 0.85em; color: #555; text-decoration: none;
+border: 1px solid #999; padding: 2px 8px; margin-bottom: 2em; margin-right: 6px;
 }
-.back-link:hover {
-background-color: #eee;
-}
-
-/* 記事タイトルを重厚な表紙・扉ページ風に */
+.back-link:hover { background-color: #eee; }
 h1.doc-title {
-font-size: 1.75em;
-text-align: center;
-border-top: 3px double #222;
-border-bottom: 3px double #222;
-padding: 16px 0;
-margin-bottom: 1.5em;
-letter-spacing: 0.08em;
+font-size: 1.75em; text-align: center;
+border-top: 3px double #222; border-bottom: 3px double #222;
+padding: 16px 0; margin-bottom: 1.5em; letter-spacing: 0.08em;
 }
-
-/* 章・節の見出し */
-h2 {
-font-size: 1.35em;
-border-bottom: 1px solid #222;
-padding-bottom: 4px;
-margin-top: 2.5em;
-}
-h3 {
-font-size: 1.15em;
-border-left: 4px solid #222;
-padding-left: 10px;
-margin-top: 2em;
-}
-h4 {
-font-size: 1.05em;
-margin-top: 1.5em;
-text-decoration: underline;
-}
-
-/* 本文の段落：行頭1文字字下げ＆文庫本風の組版 */
-article p {
-text-indent: 1em;        /* ご要望の行頭1文字字下げ */
-text-align: justify;     /* 両端揃え */
-line-height: 1.85;
-margin-top: 0;
-margin-bottom: 0.45em;
-}
-
-/* 本文の段落(2段目): バレットを☆にしてインデントもしない */
-article ul {
-list-style: none;
-padding-left: 0;
-margin-left: 0;
-}
-
-article ul li::before {
-content: "☆ ";
-}
-
-article ul li::first-line {
-font-weight: bold;
-text-decoration: underline;
-}
-
-article ul li p:first-child {
-display: inline;
-}
-
-article ul li {
-font-weight: normal;
-}
-
-article ul li::first-line {
-font-weight: bold;
-}
-
-article ul li p {
-text-indent: 0;
-}
-
-/* 画像が字下げで右にずれるのを防ぎ、中央揃えにする */
-article p:has(img) {
-text-indent: 0;
-text-align: center;
-margin: 2em 0;
-}
-img {
-/* border: 1px solid #ccc; */
-}
-
-/* スマホ画面でのタイトル・見出しの微調整 */
+h2 { font-size: 1.35em; border-bottom: 1px solid #222; padding-bottom: 4px; margin-top: 2.5em; }
+h3 { font-size: 1.15em; border-left: 4px solid #222; padding-left: 10px; margin-top: 2em; }
+h4 { font-size: 1.05em; margin-top: 1.5em; text-decoration: underline; }
+article p { text-indent: 1em; text-align: justify; line-height: 1.85; margin-top: 0; margin-bottom: 0.45em; }
+article ul { list-style: none; padding-left: 0; margin-left: 0; }
+article ul li::before { content: "☆ "; }
+article ul li::first-line { font-weight: bold; text-decoration: underline; }
+article ul li p:first-child { display: inline; }
+article ul li { font-weight: normal; }
+article ul li p { text-indent: 0; }
+article p:has(img) { text-indent: 0; text-align: center; margin: 2em 0; }
 @media (max-width: 600px) {
-h1.doc-title {
-font-size: 1.35em;
-padding: 12px 0;
+h1.doc-title { font-size: 1.35em; padding: 12px 0; }
+h2 { font-size: 1.2em; }
 }
-h2 {
-font-size: 1.2em;
-}
-}
-
-/* 注釈の表示設定 */
-.footnote-definition-label::before {
-content: "注:";
-font-weight: bold;
-}
-
-/* ルビ（振り仮名）の表示設定：昭和の学術書・文庫本風の組版に馴染ませる */
-ruby {
-display: ruby;
-ruby-align: center; /* 親文字の中央にルビを揃える */
-}
-rt {
-display: ruby-text;
-font-size: 0.55em;  /* 明朝体で読みやすく主張しすぎないサイズ */
-line-height: 1;     /* ルビによって本文の行間が広がりすぎるのを防ぐ */
-letter-spacing: 0;  /* 文字間が広がりすぎないよう調整 */
-}
-rp {
-display: none;      /* 対応ブラウザでは括弧 () を非表示にする */
-}
-
-/* 太字（*...*）と、リスト（- ...）の1行目をゴシック体にする */
-article strong,
-article strong *,
-article ul li::first-line {
+.footnote-definition-label::before { content: "注:"; font-weight: bold; }
+ruby { display: ruby; ruby-align: center; }
+rt { display: ruby-text; font-size: 0.55em; line-height: 1; letter-spacing: 0; }
+rp { display: none; }
+article strong, article strong *, article ul li::first-line {
 font-family: "游ゴシック", "Yu Gothic", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif !important;
 font-weight: bold;
 }
-
 {% endblock extra_css %}
-
 {% block content %}
-<a href="/" class="back-link">← トップへ戻る</a>
+{% set parent_path = page.ancestors | last %}
+{% set parent_sec = get_section(path=parent_path) %}
+
+<a href="{{ parent_sec.permalink }}" class="back-link">← {{ parent_sec.title }}へ戻る</a>
+<a href="/" class="back-link">グランドトップ</a>
 
 <h1 class="doc-title">{{ page.title }}</h1>
 
@@ -163,6 +60,9 @@ font-weight: bold;
     {{ content | safe }}
 </article>
 
-<a href="/" class="back-link" style="margin-top: 3em;">← トップへ戻る</a>
+<div style="margin-top: 3em;">
+  <a href="{{ parent_sec.permalink }}" class="back-link">← {{ parent_sec.title }}へ戻る</a>
+  <a href="/" class="back-link">グランドトップ</a>
+</div>
 
 {% endblock content %}

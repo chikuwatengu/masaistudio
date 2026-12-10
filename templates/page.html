@@ -1,13 +1,29 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <title>{{ page.title }}</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <a href="/">← トップへ戻る</a>
-  <h1>{{ page.title }}</h1>
-  <div>{{ page.content | safe }}</div>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+{% set parent_path = page.ancestors | last %}
+{% set parent_sec = get_section(path=parent_path) %}
+
+<nav class="breadcrumb">
+  <a href="{{ parent_sec.permalink }}">← {{ parent_sec.title }} トップへ戻る</a>
+  <span> / </span>
+  <a href="/">グランドトップ</a>
+</nav>
+
+<article style="background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px;">
+  <h1 style="margin-top: 0;">{{ page.title }}</h1>
+  {% set d = page.updated | default(value=page.date) %}
+  {% if d %}<p style="font-size: 0.85rem; color: var(--muted);">最終更新: {{ d }}</p>{% endif %}
+  <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0 24px;">
+  {{ page.content | safe }}
+</article>
+
+<nav class="breadcrumb" style="margin-top: 24px;">
+  <a href="{{ parent_sec.permalink }}">← {{ parent_sec.title }} トップへ戻る</a>
+  <span> / </span>
+  <a href="/">グランドトップ</a>
+</nav>
+
+{% endblock content %}
