@@ -1,138 +1,161 @@
-:root {
-  --bg: #f8f9fa;
-  --surface: #ffffff;
-  --text: #222222;
-  --muted: #666666;
-  --border: #dcdcdc;
-  --accent: #1a5fb4;
-  --new-badge: #d93025;
-}
+  :root {
+    --bg: #0d1117;          /* 全体の背景（深い黒・ダークグレー） */
+    --surface: #161b22;     /* カード・記事枠の背景（少し明るい黒） */
+    --text: #e6edf3;        /* 基本の文字色（目に優しい白） */
+    --muted: #8b949e;       /* 日付・説明文などの補助文字色 */
+    --border: #30363d;      /* 枠線の色 */
+    --accent: #58a6ff;      /* リンク色（黒背景で映えるブルー） */
+    --new-badge: #f85149;   /* NEW! バッジの赤 */
+  }
 
-  * { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px 16px 64px;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  line-height: 1.75;
-}
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.75;
+  }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-img { max-width: 100%; height: auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; }
 
-/* ナビゲーション */
-.breadcrumb {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-}
+  /* ナビゲーション */
+  .breadcrumb {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
 
-/* グランドトップ：ヒーロー・迷宮入り口 */
-.hero-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 20px;
-  margin-bottom: 24px;
-}
-.hero-visual-placeholder {
-  background: #111;
-  color: #39d353;
-  font-family: monospace;
-  padding: 16px;
-  border-radius: 4px;
-  text-align: center;
-  margin-bottom: 16px;
-  font-size: 0.9rem;
-}
-.dungeon-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.dungeon-links a {
-  display: inline-block;
+  /* グランドトップ：ヒーロー・迷宮入り口 */
+  .hero-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .hero-visual-placeholder {
+    background: #111;
+    color: #39d353;
+    font-family: monospace;
+    padding: 16px;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+  }
+  .dungeon-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .dungeon-links a {
+    display: inline-block;
+    background: #161b22;
+    color: #7ee787;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+
+  /* グランドトップ：カテゴリカード */
+  .category-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .category-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .category-header h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .badge-new {
+    background: var(--new-badge);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+  .category-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .category-news {
+    font-size: 0.82rem;
+    background: #21262d;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 0;
+    list-style: none;
+  }
+  .category-news li { margin-bottom: 2px; }
+  .category-news li:last-child { margin-bottom: 0; }
+  .news-date { color: var(--muted); margin-right: 6px; font-family: monospace; }
+
+  /* カテゴリトップ：What's New ＆ 一覧 */
+  .whats-new-box {
+    background: #1c2128;
+    border: 1px solid #d29922;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .whats-new-box h2 {
+    font-size: 1rem;
+    margin: 0 0 8px;
+  }
+  .whats-new-box ul { margin: 0; padding-left: 1.2em; font-size: 0.9rem; }
+  .page-list { list-style: none; padding: 0; }
+  .page-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  /* グランドトップ ＆ カテゴリトップのヘッダ中央寄せ */
+  .page-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .page-header h1 {
+    margin: 0 0 6px;
+  }
+  .page-header p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  pre {
   background: #161b22;
-  color: #7ee787;
-  padding: 8px 14px;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  font-weight: bold;
-}
-
-/* グランドトップ：カテゴリカード */
-.category-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.category-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid #30363d;
   border-radius: 6px;
-  padding: 16px 18px;
-}
-.category-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-.category-header h2 {
-  font-size: 1.15rem;
-  margin: 0;
-}
-.badge-new {
-  background: var(--new-badge);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: bold;
-  padding: 1px 6px;
-  border-radius: 3px;
-  letter-spacing: 0.05em;
-}
-.category-desc {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: 0 0 10px;
-}
-.category-news {
-  font-size: 0.82rem;
-  background: #f1f3f5;
-  padding: 8px 12px;
-  border-radius: 4px;
-  margin: 0;
-  list-style: none;
-}
-.category-news li { margin-bottom: 2px; }
-.category-news li:last-child { margin-bottom: 0; }
-.news-date { color: var(--muted); margin-right: 6px; font-family: monospace; }
-
-/* カテゴリトップ：What's New ＆ 一覧 */
-.whats-new-box {
-  background: #fff8e6;
-  border: 1px solid #f0d58c;
-  border-radius: 6px;
-  padding: 14px 18px;
-  margin-bottom: 24px;
-}
-.whats-new-box h2 {
-  font-size: 1rem;
-  margin: 0 0 8px;
-}
-.whats-new-box ul { margin: 0; padding-left: 1.2em; font-size: 0.9rem; }
-.page-list { list-style: none; padding: 0; }
-.page-list li {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 12px 16px;
-  margin-bottom: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
